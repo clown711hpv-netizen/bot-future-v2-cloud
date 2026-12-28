@@ -1,0 +1,151 @@
+{
+ "von": 858.8544557288254,
+ "von_dau": 1000.0,
+ "vi_the": [],
+ "dem_id": 276,
+ "ngay": 1798390800000,
+ "dem_ngay": 0,
+ "lo_ngay": 0.0,
+ "von_dau_ngay": 858.8544557288254,
+ "nghi": false,
+ "c11_ngay": 1796403600000,
+ "da_vao": [],
+ "bar_da_xet": 1798427520000,
+ "lan_chay": "2026-12-28 10:12:27",
+ "tao_luc": "2026-11-26 09:04:52",
+ "von_mo": 858.8544557288254,
+ "l6_da_xet": 1798427520000,
+ "sema_da_xet": 1798427520000,
+ "dk_da_xet": 1798083000000,
+ "dkn_da_xet": 1796106600000,
+ "dem_ngay_dk": 0,
+ "lo_ngay_dk": 0.0,
+ "dk_nghi": {
+  "BTCUSDT|DKN": 1796058684953,
+  "XRPUSDT|DKN": 1796074741777,
+  "ETHUSDT|DKN": 1796109809265,
+  "ZECUSDT|DKN": 1796108519271,
+  "SOLUSDT|DKN": 1796074741777,
+  "DOGEUSDT|DKN": 1796104533733,
+  "NEARUSDT|DKN": 1796103179396,
+  "HYPEUSDT|DKN": 1796091720217,
+  "1000PEPEUSDT|DKN": 1796092236399,
+  "BNBUSDT|DKN": 1796108495512,
+  "ALGOUSDT|L6B": 1796773206571,
+  "CKBUSDT|L6B": 1796774497365,
+  "BTWUSDT|L6B": 1796780043568,
+  "1000PEPEUSDT|DK": 1797827555836,
+  "BLESSUSDT|L6B": 1796943203746,
+  "ENAUSDT|L6B": 1796972652324,
+  "STRKUSDT|L6B": 1797245219985,
+  "ALLOUSDT|L6B": 1797116464697,
+  "UMAUSDT|L6B": 1797146410477,
+  "IOTXUSDT|L6B": 1797153126178,
+  "EDENUSDT|L6B": 1797219190043,
+  "WOOUSDT|L6B": 1797246964698,
+  "NEARUSDT|DK": 1797372424957,
+  "ZECUSDT|DK": 1797459690126,
+  "SUIUSDT|DK": 1797461528494,
+  "SOLUSDT|DK": 1797483716547,
+  "ENAUSDT|DK": 1798099982353,
+  "MMTUSDT|DK": 1797678670000,
+  "UNIUSDT|DK": 1797827555836
+ },
+ "gio_server": {
+  "tu": "2026-12-01 08:03:44",
+  "lech_luc_doi_ms": 87638
+ },
+ "lo_ngay_dk_theo": {},
+ "dem_ngay_dk_theo": {},
+ "vi": {
+  "chung": 858.8544557288254,
+  "DK": 438.37133572059764,
+  "DKN": 417.6600970943977,
+  "L6": 353.2998,
+  "L6B": 440.285536069645
+ },
+ "vi_dau": {
+  "chung": 1000.0,
+  "DK": 500.0,
+  "DKN": 500.0,
+  "L6": 500.0,
+  "L6B": 500.0
+ },
+ "vi_dau_ngay": {
+  "chung": 858.8544557288254,
+  "DK": 438.37133572059764,
+  "DKN": 417.6600970943977,
+  "L6": 353.2998,
+  "L6B": 440.285536069645
+ },
+ "vi_rieng": {
+  "tu": "2026-12-01 08:31:11",
+  "von_cu": 878.0252382703187,
+  "von_dau_ngay_cu": 919.0418344320952,
+  "pnl_da_dong": {
+   "DK": 40.4208,
+   "DKN": -71.2619
+  },
+  "pnl_truoc_hom_nay": {
+   "DK": 0.0,
+   "DKN": -15.9071
+  },
+  "von_khoi_diem": {
+   "DK": 500.0,
+   "DKN": 500.0
+  }
+ },
+ "vi_mo": {
+  "chung": 858.8544557288254,
+  "DK": 438.37133572059764,
+  "DKN": 417.6600970943977,
+  "L6": 353.2998,
+  "L6B": 440.285536069645
+ },
+ "von_mo_tong": 2508.471224613466,
+ "lo_ngay_vi": {},
+ "vi_rieng_L6": {
+  "tu": "2026-12-01 11:15:40",
+  "von_khoi_diem": 500.0,
+  "pnl_da_dong": -146.70019999999997,
+  "pnl_truoc_hom_nay": -120.61749999999998,
+  "pnl_hom_nay": -26.0827,
+  "von_chung_cu": 908.8663382703187,
+  "von_dau_ngay_chung_cu": 934.9489344320953,
+  "lo_ngay_chung_cu": -26.082678725311368,
+  "lenh_mo_chuyen": []
+ },
+ "vi_rieng_L6B": {
+  "tu": "2026-12-05 08:16:31",
+  "von_khoi_diem": 500.0,
+  "pnl_da_dong": 0.0,
+  "pnl_truoc_hom_nay": 0.0,
+  "pnl_hom_nay": 0.0,
+  "von_chung_cu": 1130.3862260702479,
+  "von_dau_ngay_chung_cu": 1130.3862260702479,
+  "lo_ngay_chung_cu": 0.0,
+  "lenh_mo_chuyen": []
+ },
+ "dem_ngay_vi": {},
+ "l6b_da_vao": {
+  "MEMEUSDT": 1796552100000,
+  "ZECUSDT": 1796609700000,
+  "ALGOUSDT": 1796592600000,
+  "CKBUSDT": 1796590800000,
+  "BTWUSDT": 1796903100000,
+  "AZTECUSDT": 1796719500000,
+  "BLESSUSDT": 1796765400000,
+  "RIVERUSDT": 1797031800000,
+  "ENAUSDT": 1796765400000,
+  "TRUSTUSDT": 1796864400000,
+  "STRKUSDT": 1797009300000,
+  "FIGHTUSDT": 1796860800000,
+  "ZETAUSDT": 1796895900000,
+  "ALLOUSDT": 1796905800000,
+  "UMAUSDT": 1796951700000,
+  "IOTXUSDT": 1796963400000,
+  "EDENUSDT": 1797025500000,
+  "WOOUSDT": 1797029100000,
+  "SHELLUSDT": 1797034500000
+ }
+}

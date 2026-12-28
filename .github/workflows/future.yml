@@ -1,0 +1,76 @@
+name: FutureV2 SB+DK OKX gia lap
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      phut:
+        description: 'So phut chay luot nay (mac dinh 345 = 5h45m)'
+        required: false
+        default: '345'
+      thu_tele:
+        description: 'Chi gui 1 tin Telegram thu roi thoat'
+        type: boolean
+        required: false
+        default: false
+      hen_tiep:
+        description: 'Tu hen luot ke tiep khi xong (tat khi chay thu ngan)'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+  actions: write      # de luot nay tu hen luot ke tiep (workflow_dispatch)
+
+# Luon chi 1 phien: luot moi XEP HANG (khong huy luot dang chay). Nhom RIENG, khong dung chung voi CT2.
+concurrency:
+  group: future-v2-bot
+  cancel-in-progress: false
+
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      BOT_DATA: okx
+      BOT_CHI_SETUP_BAT: '1'
+      TZ: Asia/Ho_Chi_Minh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # lay dau nhanh MOI NHAT (luot xep hang lau khong dung state cu)
+          fetch-depth: 1
+      - name: Cau hinh git
+        run: |
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          git config user.name "future-v2-bot"
+          git config user.email "future-v2-bot@users.noreply.github.com"
+          git pull --rebase -q
+      - name: Tin Telegram thu
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.thu_tele }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -X utf8 -B chay_cloud.py --thu-tele
+      - name: Self-test (trader 155 muc + adapter OKX)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.thu_tele) }}
+        run: |
+          python3 -X utf8 -B trader.py --self-test > /tmp/st.txt 2>&1 || { tail -40 /tmp/st.txt; exit 1; }
+          grep -c '^ĐẠT' /tmp/st.txt; tail -1 /tmp/st.txt
+          python3 -X utf8 -B test_data_okx.py | tail -1
+      - name: Chay bot (vong 15 s, commit dinh ky 12 phut)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.thu_tele) }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -X utf8 -B -u chay_cloud.py --git --giay 15 --phut "${{ inputs.phut || '345' }}"
+      - name: Hen luot ke tiep (noi tiep ngay; lich 7,37 la du phong)
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && (inputs.thu_tele || !inputs.hen_tiep)) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # chong vong lap nong neu luot loi ngay tu dau
+          if [ $(( $(date +%s) - ${T0:-0} )) -lt 180 ]; then sleep 240; fi
+          gh workflow run future.yml -R "${{ github.repository }}" --ref main || echo "khong hen duoc luot ke (lich se chay)"

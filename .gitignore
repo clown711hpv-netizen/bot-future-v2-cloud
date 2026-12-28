@@ -1,0 +1,9 @@
+.env
+*.env
+*.tmp
+__pycache__/
+*.pyc
+cache/
+old/
+ket_qua/
+DUNG.txt.bak

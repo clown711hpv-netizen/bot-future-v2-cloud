@@ -1,0 +1,1237 @@
+{
+ "cap_nhat": "2026-11-26 08:43",
+ "du_lieu": {
+  "tu": "2026-05-30 08:00",
+  "tach": "2026-09-27 08:00",
+  "den": "2026-11-26 08:00",
+  "ngay": 180,
+  "top": 80
+ },
+ "nhom_A": [
+  "BTCUSDT",
+  "SOLUSDT",
+  "XRPUSDT",
+  "BIGTIMEUSDT",
+  "1000PEPEUSDT",
+  "MANTRAUSDT",
+  "DOGEUSDT",
+  "ENAUSDT",
+  "SUIUSDT",
+  "LINKUSDT",
+  "BLESSUSDT",
+  "WLDUSDT",
+  "TAOUSDT",
+  "AAVEUSDT",
+  "AVAXUSDT",
+  "BTWUSDT",
+  "LTCUSDT",
+  "FILUSDT",
+  "INJUSDT",
+  "BULLAUSDT",
+  "BLURUSDT",
+  "ARBUSDT",
+  "AIOTUSDT",
+  "LITUSDT",
+  "XLMUSDT",
+  "ZROUSDT",
+  "ONDOUSDT",
+  "DOSUSDT",
+  "FETUSDT",
+  "PROMUSDT",
+  "1000SHIBUSDT",
+  "SKYAIUSDT",
+  "ELSAUSDT",
+  "APTUSDT",
+  "CRVUSDT",
+  "LAYERUSDT",
+  "PONSUSDT",
+  "ETCUSDT",
+  "PIPPINUSDT",
+  "IRYSUSDT"
+ ],
+ "nhom_B": [
+  "ETHUSDT",
+  "ZECUSDT",
+  "HYPEUSDT",
+  "NEARUSDT",
+  "BNBUSDT",
+  "EVAAUSDT",
+  "MMTUSDT",
+  "UNIUSDT",
+  "ADAUSDT",
+  "LISTAUSDT",
+  "PIEVERSEUSDT",
+  "VVVUSDT",
+  "AKEUSDT",
+  "GUAUSDT",
+  "PUMPUSDT",
+  "OPGUSDT",
+  "SSVUSDT",
+  "TRUMPUSDT",
+  "BCHUSDT",
+  "XMRUSDT",
+  "TRXUSDT",
+  "MOODENGUSDT",
+  "MONUSDT",
+  "QNTUSDT",
+  "ARIAUSDT",
+  "SLXUSDT",
+  "DOTUSDT",
+  "PHAROSUSDT",
+  "MOVEUSDT",
+  "XPLUSDT",
+  "ASTERUSDT",
+  "INITUSDT",
+  "PENGUUSDT",
+  "WLFIUSDT",
+  "ATUSDT",
+  "HBARUSDT",
+  "ICPUSDT",
+  "OPUSDT",
+  "ACEUSDT",
+  "ATOMUSDT"
+ ],
+ "top20": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "ZECUSDT",
+  "XRPUSDT",
+  "HYPEUSDT",
+  "BIGTIMEUSDT",
+  "NEARUSDT",
+  "1000PEPEUSDT",
+  "BNBUSDT",
+  "MANTRAUSDT",
+  "EVAAUSDT",
+  "DOGEUSDT",
+  "MMTUSDT",
+  "ENAUSDT",
+  "UNIUSDT",
+  "SUIUSDT",
+  "ADAUSDT",
+  "LINKUSDT",
+  "LISTAUSDT"
+ ],
+ "tieu_chi": "A-TEST ≥20 lệnh & kỳ vọng>0, nhóm B 180 ngày ≥10 lệnh & kỳ vọng>0",
+ "setups": {
+  "SB": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test chỉ 6 lệnh (<20)",
+    "test kỳ vọng -0.289 USD/lệnh ≤ 0",
+    "nhóm B kỳ vọng -0.302 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.03,
+    "btc_max": 0.01,
+    "c12": false,
+    "d15": 0.015,
+    "d1h": 0.01,
+    "gap": 0.001,
+    "green": 3,
+    "hold_h": 87600,
+    "lock": 0.0,
+    "mode": "at10",
+    "rise": 0.02,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.025,
+    "tp": 0.06,
+    "vol_min": 80000000.0,
+    "bo_r5": true,
+    "be_sl": -0.005,
+    "hold_h_cu": 12,
+    "be_sl_cu": 0.02,
+    "rui_ro_vi": 0.01,
+    "sl_max_pct": 0.06,
+    "max_mo": 2
+   },
+   "_ghi_chu_SBb1": "15/12/2026 SBb1 Tuấn Anh chốt (bước 1, giả lập): (1) BE – đi thuận be 3% thì SL dời về giá vào × (1 + side × (−be_sl)): be_sl > 0 = phía LỖ (cũ 0,02: short dời SL LÊN 2% TRÊN giá vào = lỗi), be_sl < 0 = phía LÃI; nay −0,005 → short SL = giá vào × 0,995 (long × 1,005); chạm BE khớp × 1,003 vẫn lãi ≈ +0,1% notional sau phí. (2) cỡ lệnh – rui_ro_vi 0,01: rủi ro 1% ví chung lúc vào; notional = rủi ro / (khoảng SL + trượt SL 0,3% + phí 2×0,05%) (engine.sb_co_lenh/sb_chi_phi_sl); đòn bẩy = size[1] 6 (≤ limits lev_max), ký quỹ = notional/6; trần notional 6 × ví; size[0] 0,2 KHÔNG còn dùng cho SB. sl_max_pct 0,06: SL cách giá vào > 6% → bỏ lệnh (log BO_QUA). max_mo 2: tối đa 2 lệnh SB mở cùng lúc. Bản cũ: old/params_20261215_1037_SBb1.json",
+   "train": {
+    "n": 25,
+    "wr": 0.4,
+    "avg_win": 0.752532997470534,
+    "avg_loss": -0.7708724713690548,
+    "exp": -0.16151028383321925,
+    "tong": -4.037757095830481,
+    "mdd_usd": 6.244467865576553,
+    "mdd_pct": 6.244467865576553,
+    "lenh_ngay": 0.20833333333333334,
+    "ly_do": {
+     "BE": 6,
+     "SL": 15,
+     "TP": 4
+    }
+   },
+   "test": {
+    "n": 6,
+    "wr": 0.6666666666666666,
+    "avg_win": 0.07592435394236823,
+    "avg_loss": -1.0194511315197121,
+    "exp": -0.2892008078783252,
+    "tong": -1.7352048472699513,
+    "mdd_usd": 1.9899312417401944,
+    "mdd_pct": 1.9899312417401944,
+    "lenh_ngay": 0.1,
+    "ly_do": {
+     "BE": 4,
+     "SL": 2
+    }
+   },
+   "hold": {
+    "n": 22,
+    "wr": 0.4090909090909091,
+    "avg_win": 0.4024657306000188,
+    "avg_loss": -0.7896693133021784,
+    "exp": -0.30197770443309774,
+    "tong": -6.64350949752815,
+    "mdd_usd": 7.67203489639553,
+    "mdd_pct": 7.67203489639553,
+    "lenh_ngay": 0.12222222222222222,
+    "ly_do": {
+     "BE": 7,
+     "SL": 13,
+     "TP": 2
+    }
+   },
+   "hold_test": {
+    "n": 5,
+    "wr": 0.6,
+    "avg_win": 0.5830369626900607,
+    "avg_loss": -0.7915551758228239,
+    "exp": 0.033200107284906855,
+    "tong": 0.16600053642453427,
+    "mdd_usd": 0.9375464703253584,
+    "mdd_pct": 0.9375464703253584,
+    "lenh_ngay": 0.08333333333333333,
+    "ly_do": {
+     "BE": 2,
+     "SL": 2,
+     "TP": 1
+    }
+   },
+   "nguon": "[docx SBS], [SBS], SB1–SB11",
+   "giu_tham_so_cu": "mới -20.46 ≤ cũ -2.73 trên TEST mới",
+   "_ghi_chu": "Tuấn Anh 27/11 đặt tay: SL đỉnh+2.5%, TP 6%, BE 3%; bỏ R5 (15% ký quỹ) 27/11; x6 27/11"
+  },
+  "L6": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test chỉ 10 lệnh (<20)",
+    "nhóm B kỳ vọng -0.142 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.0,
+    "c12": true,
+    "crash": 0.03,
+    "hold_h": 24,
+    "lock": 0.025,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.005,
+    "tp": 0.03,
+    "vol_min": 100000000.0
+   },
+   "train": {
+    "n": 21,
+    "wr": 0.7619047619047619,
+    "avg_win": 2.533231947659026,
+    "avg_loss": -2.348304984203619,
+    "exp": 1.3709612495964916,
+    "tong": 28.790186241526325,
+    "mdd_usd": 5.033198189798966,
+    "mdd_pct": 5.033198189798966,
+    "lenh_ngay": 0.175,
+    "ly_do": {
+     "LOCK": 6,
+     "SL": 5,
+     "TIME": 1,
+     "TP": 9
+    }
+   },
+   "test": {
+    "n": 10,
+    "wr": 0.7,
+    "avg_win": 2.1650043259835248,
+    "avg_loss": -2.652604223292778,
+    "exp": 0.7197217612006339,
+    "tong": 7.197217612006339,
+    "mdd_usd": 6.345806398464134,
+    "mdd_pct": 6.345806398464133,
+    "lenh_ngay": 0.16666666666666666,
+    "ly_do": {
+     "LOCK": 4,
+     "SL": 3,
+     "TP": 3
+    }
+   },
+   "hold": {
+    "n": 35,
+    "wr": 0.4857142857142857,
+    "avg_win": 1.9707835087754675,
+    "avg_loss": -2.1369802096351527,
+    "exp": -0.14178068926427992,
+    "tong": -4.962324124249797,
+    "mdd_usd": 16.406036450147965,
+    "mdd_pct": 16.406036450147965,
+    "lenh_ngay": 0.19444444444444445,
+    "ly_do": {
+     "LOCK": 10,
+     "SL": 18,
+     "TP": 7
+    }
+   },
+   "hold_test": {
+    "n": 7,
+    "wr": 0.5714285714285714,
+    "avg_win": 2.312798656054863,
+    "avg_loss": -2.0410047525724924,
+    "exp": 0.4468829095002819,
+    "tong": 3.1281803665019736,
+    "mdd_usd": 4.324203193508524,
+    "mdd_pct": 4.324203193508524,
+    "lenh_ngay": 0.11666666666666667,
+    "ly_do": {
+     "LOCK": 2,
+     "SL": 3,
+     "TP": 2
+    }
+   },
+   "nguon": "L6, G3 [SLG]"
+  },
+  "S2DINH": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test chỉ 3 lệnh (<20)",
+    "test kỳ vọng -2.246 USD/lệnh ≤ 0",
+    "nhóm B kỳ vọng -0.006 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.015,
+    "c12": true,
+    "d1h": 0.01,
+    "drop": 0.02,
+    "gap": 0.001,
+    "hold_h": 24,
+    "lock": 0.025,
+    "rise": 0.1,
+    "size": [
+     0.15,
+     10
+    ],
+    "sl_buf": 0.002,
+    "tol": 0.005,
+    "tp": 0.02,
+    "vol_min": 100000000.0,
+    "volr": 0.8
+   },
+   "train": {
+    "n": 23,
+    "wr": 0.4782608695652174,
+    "avg_win": 2.7012977944094727,
+    "avg_loss": -1.8627463030268918,
+    "exp": 0.3200573957470217,
+    "tong": 7.361320102181499,
+    "mdd_usd": 7.44308229550947,
+    "mdd_pct": 7.443082295509469,
+    "lenh_ngay": 0.19166666666666668,
+    "ly_do": {
+     "BE": 1,
+     "SL": 12,
+     "TP": 10
+    }
+   },
+   "test": {
+    "n": 3,
+    "wr": 0.0,
+    "avg_win": 0.0,
+    "avg_loss": -2.2464327006086227,
+    "exp": -2.2464327006086227,
+    "tong": -6.739298101825868,
+    "mdd_usd": 6.739298101825881,
+    "mdd_pct": 6.73929810182588,
+    "lenh_ngay": 0.05,
+    "ly_do": {
+     "SL": 3
+    }
+   },
+   "hold": {
+    "n": 26,
+    "wr": 0.5,
+    "avg_win": 2.0706106398071396,
+    "avg_loss": -2.083091876825935,
+    "exp": -0.00624061850939785,
+    "tong": -0.1622560812443441,
+    "mdd_usd": 12.09827436067306,
+    "mdd_pct": 12.09827436067306,
+    "lenh_ngay": 0.14444444444444443,
+    "ly_do": {
+     "BE": 4,
+     "SL": 13,
+     "TP": 9
+    }
+   },
+   "hold_test": {
+    "n": 7,
+    "wr": 0.42857142857142855,
+    "avg_win": 2.8938994098144804,
+    "avg_loss": -2.2161120509260006,
+    "exp": -0.0261071391800802,
+    "tong": -0.1827499742605614,
+    "mdd_usd": 7.5117009293042685,
+    "mdd_pct": 7.5117009293042685,
+    "lenh_ngay": 0.11666666666666667,
+    "ly_do": {
+     "SL": 4,
+     "TP": 3
+    }
+   },
+   "nguon": "S8, S9, C19, S10, R1 [2DINH]",
+   "giu_tham_so_cu": "mới -10.11 ≤ cũ -10.11 trên TEST mới"
+  },
+  "SPK": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test chỉ 9 lệnh (<20)",
+    "test kỳ vọng -0.332 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.0,
+    "c12": false,
+    "d1h": 0.02,
+    "gap": 0.0025,
+    "hold_h": 24,
+    "lock": 0.0,
+    "lvl": 45,
+    "size": [
+     0.2,
+     5
+    ],
+    "sl_buf": 0.005,
+    "tp": 0.04,
+    "vol_min": 100000000.0
+   },
+   "train": {
+    "n": 21,
+    "wr": 0.38095238095238093,
+    "avg_win": 3.721180747296513,
+    "avg_loss": -1.866605673560257,
+    "exp": 0.26207486771851257,
+    "tong": 5.503572222088764,
+    "mdd_usd": 7.843640431140756,
+    "mdd_pct": 7.843640431140756,
+    "lenh_ngay": 0.175,
+    "ly_do": {
+     "SL": 13,
+     "TIME": 1,
+     "TP": 7
+    }
+   },
+   "test": {
+    "n": 9,
+    "wr": 0.3333333333333333,
+    "avg_win": 3.8571086386759545,
+    "avg_loss": -2.427175983893625,
+    "exp": -0.3324144430370985,
+    "tong": -2.9917299873338865,
+    "mdd_usd": 8.958019606162182,
+    "mdd_pct": 8.958019606162182,
+    "lenh_ngay": 0.15,
+    "ly_do": {
+     "SL": 6,
+     "TP": 3
+    }
+   },
+   "hold": {
+    "n": 32,
+    "wr": 0.40625,
+    "avg_win": 3.9087221282326903,
+    "avg_loss": -2.094654342016406,
+    "exp": 0.3442173490222894,
+    "tong": 11.01495516871326,
+    "mdd_usd": 28.199149191647038,
+    "mdd_pct": 28.199149191647038,
+    "lenh_ngay": 0.17777777777777778,
+    "ly_do": {
+     "SL": 19,
+     "TP": 13
+    }
+   },
+   "hold_test": {
+    "n": 8,
+    "wr": 0.75,
+    "avg_win": 4.037127964368719,
+    "avg_loss": -2.7682412480630747,
+    "exp": 2.3357856612607706,
+    "tong": 18.686285290086165,
+    "mdd_usd": 5.536482496126155,
+    "mdd_pct": 5.536482496126155,
+    "lenh_ngay": 0.13333333333333333,
+    "ly_do": {
+     "SL": 2,
+     "TP": 6
+    }
+   },
+   "nguon": "S3, S14, S15, S16 [PKV], [5YT]",
+   "giu_tham_so_cu": "mới -7.47 ≤ cũ -7.47 trên TEST mới"
+  },
+  "SEMA": {
+   "enabled": false,
+   "ly_do_tat": [
+    "nhóm B kỳ vọng -0.147 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.0,
+    "c12": true,
+    "gap": 0.0025,
+    "hold_h": 87600,
+    "lock": 0.025,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.005,
+    "tol": 0.002,
+    "touch": 2,
+    "tp": 0.02,
+    "vol_min": 100000000.0,
+    "hold_h_cu": 24
+   },
+   "train": {
+    "n": 20,
+    "wr": 0.4,
+    "avg_win": 1.0173629549216203,
+    "avg_loss": -0.7522755635588103,
+    "exp": -0.04442015616663803,
+    "tong": -0.8884031233327606,
+    "mdd_usd": 4.906578422070396,
+    "mdd_pct": 4.906578422070396,
+    "lenh_ngay": 0.16666666666666666,
+    "ly_do": {
+     "SL": 3,
+     "TIME": 10,
+     "TP": 7
+    }
+   },
+   "test": {
+    "n": 30,
+    "wr": 0.5666666666666667,
+    "avg_win": 0.7829560951553192,
+    "avg_loss": -0.9702509996992869,
+    "exp": 0.023233020718323234,
+    "tong": 0.696990621549697,
+    "mdd_usd": 5.196283640906742,
+    "mdd_pct": 5.196283640906742,
+    "lenh_ngay": 0.5,
+    "ly_do": {
+     "SL": 5,
+     "TIME": 15,
+     "TP": 10
+    }
+   },
+   "hold": {
+    "n": 47,
+    "wr": 0.46808510638297873,
+    "avg_win": 0.7050879393709576,
+    "avg_loss": -0.8965033846391272,
+    "exp": -0.14682233935781094,
+    "tong": -6.900649949817114,
+    "mdd_usd": 9.196180936201515,
+    "mdd_pct": 9.196180936201515,
+    "lenh_ngay": 0.2611111111111111,
+    "ly_do": {
+     "SL": 10,
+     "TIME": 25,
+     "TP": 12
+    }
+   },
+   "hold_test": {
+    "n": 24,
+    "wr": 0.5416666666666666,
+    "avg_win": 0.6067512463942631,
+    "avg_loss": -0.6253885014284243,
+    "exp": 0.04202052864219808,
+    "tong": 1.008492687412754,
+    "mdd_usd": 4.486094667405254,
+    "mdd_pct": 4.486094667405254,
+    "lenh_ngay": 0.4,
+    "ly_do": {
+     "SL": 2,
+     "TIME": 17,
+     "TP": 5
+    }
+   },
+   "nguon": "S11, S12, C4 [EMA]",
+   "giu_tham_so_cu": "mới -1.90 ≤ cũ -1.90 trên TEST mới"
+  },
+  "SRAU": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test chỉ 8 lệnh (<20)",
+    "nhóm B kỳ vọng -0.516 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.015,
+    "c12": false,
+    "d1h": 0.02,
+    "gap": 0.001,
+    "hold_h": 48,
+    "lock": 0.0,
+    "size": [
+     0.2,
+     3
+    ],
+    "sl_buf": 0.002,
+    "tp": 0.02,
+    "vol_min": 100000000.0,
+    "wick": 0.5
+   },
+   "train": {
+    "n": 22,
+    "wr": 0.5454545454545454,
+    "avg_win": 0.6779167929879116,
+    "avg_loss": -0.8459131395063194,
+    "exp": -0.014733176327647963,
+    "tong": -0.3241298792082552,
+    "mdd_usd": 3.4105592364877992,
+    "mdd_pct": 3.4105592364877992,
+    "lenh_ngay": 0.18333333333333332,
+    "ly_do": {
+     "BE": 5,
+     "SL": 10,
+     "TP": 7
+    }
+   },
+   "test": {
+    "n": 8,
+    "wr": 0.5,
+    "avg_win": 0.8824173017622416,
+    "avg_loss": -0.7477182408667502,
+    "exp": 0.06734953044774575,
+    "tong": 0.538796243581966,
+    "mdd_usd": 2.0173350033215627,
+    "mdd_pct": 2.0173350033215627,
+    "lenh_ngay": 0.13333333333333333,
+    "ly_do": {
+     "BE": 1,
+     "SL": 4,
+     "TP": 3
+    }
+   },
+   "hold": {
+    "n": 21,
+    "wr": 0.3333333333333333,
+    "avg_win": 0.649318678324188,
+    "avg_loss": -1.0990641376731844,
+    "exp": -0.5162698656740602,
+    "tong": -10.841667179155264,
+    "mdd_usd": 11.847138714972289,
+    "mdd_pct": 11.847138714972289,
+    "lenh_ngay": 0.11666666666666667,
+    "ly_do": {
+     "BE": 3,
+     "SL": 14,
+     "TP": 4
+    }
+   },
+   "hold_test": {
+    "n": 4,
+    "wr": 0.25,
+    "avg_win": 1.1055976947127155,
+    "avg_loss": -1.0229208395371563,
+    "exp": -0.4907912059746884,
+    "tong": -1.9631648238987536,
+    "mdd_usd": 3.0687625186114644,
+    "mdd_pct": 3.0687625186114644,
+    "lenh_ngay": 0.06666666666666667,
+    "ly_do": {
+     "SL": 3,
+     "TP": 1
+    }
+   },
+   "nguon": "S13 [NF]",
+   "giu_tham_so_cu": "mới -0.47 ≤ cũ -0.47 trên TEST mới"
+  },
+  "L2DAY": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test kỳ vọng -0.668 USD/lệnh ≤ 0",
+    "nhóm B kỳ vọng -0.189 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.015,
+    "c12": true,
+    "dmax": 2,
+    "hold_h": 48,
+    "lock": 0.0,
+    "rise": 0.02,
+    "size": [
+     0.1,
+     10
+    ],
+    "sl_buf": 0.005,
+    "tol": 0.005,
+    "tp": 0.05,
+    "vol_min": 80000000.0
+   },
+   "train": {
+    "n": 114,
+    "wr": 0.43859649122807015,
+    "avg_win": 1.8841918577549235,
+    "avg_loss": -1.5505534186687648,
+    "exp": -0.04408619216714722,
+    "tong": -5.0258259070547835,
+    "mdd_usd": 22.015429589240497,
+    "mdd_pct": 22.015429589240497,
+    "lenh_ngay": 0.95,
+    "ly_do": {
+     "BE": 31,
+     "SL": 64,
+     "TP": 19
+    }
+   },
+   "test": {
+    "n": 48,
+    "wr": 0.3125,
+    "avg_win": 0.7022609707888375,
+    "avg_loss": -1.290535342962264,
+    "exp": -0.6677864949150448,
+    "tong": -32.05375175592215,
+    "mdd_usd": 32.053751755922164,
+    "mdd_pct": 32.053751755922164,
+    "lenh_ngay": 0.8,
+    "ly_do": {
+     "BE": 14,
+     "SL": 31,
+     "TIME": 1,
+     "TP": 2
+    }
+   },
+   "hold": {
+    "n": 188,
+    "wr": 0.425531914893617,
+    "avg_win": 1.014847708327703,
+    "avg_loss": -1.0811450509533918,
+    "exp": -0.18923323849335147,
+    "tong": -35.575848836750076,
+    "mdd_usd": 38.580079941454805,
+    "mdd_pct": 38.580079941454805,
+    "lenh_ngay": 1.0444444444444445,
+    "ly_do": {
+     "BE": 56,
+     "SL": 108,
+     "TIME": 2,
+     "TP": 22
+    }
+   },
+   "hold_test": {
+    "n": 61,
+    "wr": 0.4918032786885246,
+    "avg_win": 1.0766204811784263,
+    "avg_loss": -1.4856273300197915,
+    "exp": -0.22550545566001237,
+    "tong": -13.755832795260755,
+    "mdd_usd": 25.31236535068105,
+    "mdd_pct": 25.31236535068105,
+    "lenh_ngay": 1.0166666666666666,
+    "ly_do": {
+     "BE": 22,
+     "SL": 31,
+     "TIME": 2,
+     "TP": 6
+    }
+   },
+   "nguon": "L1, L2, C20, R2 [2DAY]"
+  },
+  "LPK": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test chỉ 19 lệnh (<20)",
+    "test kỳ vọng -1.755 USD/lệnh ≤ 0",
+    "nhóm B kỳ vọng -0.131 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.0,
+    "c12": false,
+    "hold_h": 24,
+    "lock": 0.025,
+    "lvl": -45,
+    "size": [
+     0.2,
+     5
+    ],
+    "sl_buf": 0.002,
+    "tp": 0.05,
+    "vol_min": 80000000.0
+   },
+   "train": {
+    "n": 37,
+    "wr": 0.5675675675675675,
+    "avg_win": 1.6827812503102035,
+    "avg_loss": -1.2823188268276062,
+    "exp": 0.40057581154790733,
+    "tong": 14.821305027272572,
+    "mdd_usd": 4.843318062870907,
+    "mdd_pct": 4.843318062870907,
+    "lenh_ngay": 0.30833333333333335,
+    "ly_do": {
+     "LOCK": 10,
+     "SL": 4,
+     "TIME": 21,
+     "TP": 2
+    }
+   },
+   "test": {
+    "n": 19,
+    "wr": 0.10526315789473684,
+    "avg_win": 0.7578956672964265,
+    "avg_loss": -2.050575221722428,
+    "exp": -1.754946707088864,
+    "tong": -33.343987434688415,
+    "mdd_usd": 33.34398743468843,
+    "mdd_pct": 33.34398743468843,
+    "lenh_ngay": 0.31666666666666665,
+    "ly_do": {
+     "LOCK": 1,
+     "SL": 15,
+     "TIME": 3
+    }
+   },
+   "hold": {
+    "n": 36,
+    "wr": 0.4444444444444444,
+    "avg_win": 2.049097979491874,
+    "avg_loss": -1.8754599673904682,
+    "exp": -0.13121199099831618,
+    "tong": -4.723631675939383,
+    "mdd_usd": 20.180614871764945,
+    "mdd_pct": 20.180614871764945,
+    "lenh_ngay": 0.2,
+    "ly_do": {
+     "LOCK": 7,
+     "SL": 13,
+     "TIME": 13,
+     "TP": 3
+    }
+   },
+   "hold_test": {
+    "n": 8,
+    "wr": 0.125,
+    "avg_win": 0.045208060902207615,
+    "avg_loss": -1.9610340890411373,
+    "exp": -1.7102538202982194,
+    "tong": -13.682030562385755,
+    "mdd_usd": 13.682030562385748,
+    "mdd_pct": 13.682030562385746,
+    "lenh_ngay": 0.13333333333333333,
+    "ly_do": {
+     "SL": 6,
+     "TIME": 2
+    }
+   },
+   "nguon": "L3 [PKV]",
+   "giu_tham_so_cu": "mới -50.02 ≤ cũ -50.02 trên TEST mới"
+  },
+  "LEMA": {
+   "enabled": false,
+   "ly_do_tat": [
+    "test kỳ vọng -0.693 USD/lệnh ≤ 0",
+    "nhóm B kỳ vọng -0.392 USD/lệnh ≤ 0"
+   ],
+   "params": {
+    "be": 0.01,
+    "c12": true,
+    "hold_h": 48,
+    "lock": 0.025,
+    "m": 3,
+    "size": [
+     0.2,
+     5
+    ],
+    "sl_buf": 0.005,
+    "tp": 0.05,
+    "vol_min": 100000000.0
+   },
+   "train": {
+    "n": 37,
+    "wr": 0.7837837837837838,
+    "avg_win": 1.3396076297122754,
+    "avg_loss": -1.6111020172961,
+    "exp": 0.7016163546834374,
+    "tong": 25.959805123287186,
+    "mdd_usd": 3.5974226489767602,
+    "mdd_pct": 3.59742264897676,
+    "lenh_ngay": 0.30833333333333335,
+    "ly_do": {
+     "BE": 18,
+     "LOCK": 6,
+     "SL": 7,
+     "TIME": 2,
+     "TP": 4
+    }
+   },
+   "test": {
+    "n": 23,
+    "wr": 0.5217391304347826,
+    "avg_win": 0.550442131051968,
+    "avg_loss": -2.050515640389942,
+    "exp": -0.6934941944202497,
+    "tong": -15.950366471665744,
+    "mdd_usd": 16.168108436913784,
+    "mdd_pct": 16.168108436913784,
+    "lenh_ngay": 0.38333333333333336,
+    "ly_do": {
+     "BE": 9,
+     "LOCK": 3,
+     "SL": 11
+    }
+   },
+   "hold": {
+    "n": 53,
+    "wr": 0.6037735849056604,
+    "avg_win": 0.5826109344959666,
+    "avg_loss": -1.8760230390487398,
+    "exp": -0.3915647908708039,
+    "tong": -20.752933916152607,
+    "mdd_usd": 23.621739469600215,
+    "mdd_pct": 23.621739469600215,
+    "lenh_ngay": 0.29444444444444445,
+    "ly_do": {
+     "BE": 25,
+     "LOCK": 5,
+     "SL": 21,
+     "TP": 2
+    }
+   },
+   "hold_test": {
+    "n": 27,
+    "wr": 0.4074074074074074,
+    "avg_win": 0.5317615586298031,
+    "avg_loss": -1.7428343632603343,
+    "exp": -0.8161471358236118,
+    "tong": -22.035972667237516,
+    "mdd_usd": 22.03597266723753,
+    "mdd_pct": 22.03597266723753,
+    "lenh_ngay": 0.45,
+    "ly_do": {
+     "BE": 9,
+     "LOCK": 1,
+     "SL": 16,
+     "TP": 1
+    }
+   },
+   "nguon": "L4, I2 [EMA]",
+   "giu_tham_so_cu": "mới -24.03 ≤ cũ -24.03 trên TEST mới"
+  },
+  "SB2": {
+   "enabled": false,
+   "params": {
+    "be": 0.01,
+    "btc_max": 0.01,
+    "c12": false,
+    "d15": 0.015,
+    "d1h": 0.01,
+    "gap": 0.001,
+    "green": 3,
+    "hold_h": 87600,
+    "lock": 0.0,
+    "mode": "at10",
+    "rise": 0.02,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.01,
+    "tp": 0.03,
+    "vol_min": 80000000.0,
+    "bo_r5": true,
+    "wick2": 0.5,
+    "cho2": 4,
+    "hold_h_cu": 12
+   },
+   "nguon": "SB2 [docx SBS] + backtest 27/11/2026",
+   "_ghi_chu": "Tạo 27/11/2026: SB + chờ nến M15 râu trên ≥50% (≤4 nến sau mốc giờ tròn), SL đỉnh+1%, TP 3%, BE 1%, hold 12h. Chọn trên A-TRAIN; CHƯA ĐẠT tiêu chí TEST/B → không bật."
+  },
+  "DK": {
+   "enabled": false,
+   "ly_do_tat": [
+    "backtest KHÔNG ĐẠT (dk3_best.json): thắng <55%, MDD >15% – Tuấn Anh bật tay qua bat_tay.json"
+   ],
+   "params": {
+    "ho": "PB",
+    "ref": 20,
+    "xh": "4h1h",
+    "adx": 35,
+    "adx4": 30,
+    "tp": 0.03,
+    "sl": 0.015,
+    "hold_h": 87600,
+    "nghi_h": 4,
+    "be": 0.0,
+    "lock": 0.0,
+    "size": [
+     0.2,
+     6
+    ],
+    "chi_top20": true,
+    "_sua_1412": "14/12/2026 Tuấn Anh: tp 0.02→0.03, hold_h 24→36 (chưa backtest)",
+    "hold_h_cu": 36
+   },
+   "train": {
+    "n": 203,
+    "wr": 0.537,
+    "exp": 2.412,
+    "tong": 489.7,
+    "mdd_pct": 20.5,
+    "lenh_ngay": 1.69,
+    "ly_do": {
+     "SL": 92,
+     "TP": 105,
+     "TIME": 6
+    }
+   },
+   "test": {
+    "n": 113,
+    "wr": 0.522,
+    "exp": 2.298,
+    "tong": 259.7,
+    "mdd_pct": 23.9,
+    "lenh_ngay": 1.88,
+    "ly_do": {
+     "TP": 58,
+     "SL": 51,
+     "TIME": 4
+    }
+   },
+   "hold": {
+    "n": 395,
+    "wr": 0.486,
+    "exp": 0.652,
+    "tong": 257.6,
+    "mdd_pct": 41.7,
+    "lenh_ngay": 2.19,
+    "ly_do": {
+     "TP": 191,
+     "SL": 197,
+     "TIME": 7
+    }
+   },
+   "nguon": "dk3_lab.py V24_V23_adx35 / dk3_best.json (DK1–DK7)",
+   "_ghi_chu": "Tạo 30/11/2026: DuKích vòng 3. Chấm khi nến 15m đóng, cả ngày, top20, long+short. Không tính vào max_trades_per_day, không 1 lần/coin/ngày; nghỉ coin 4h sau SL; dừng lỗ ngày riêng nhóm DK (limits.dk_max_loss_day_pct)."
+  },
+  "DKN": {
+   "enabled": false,
+   "ly_do_tat": [
+    "backtest KHÔNG ĐẠT (dk_final_kq.json V1): kỳ vọng âm ở TRAIN/TEST/B – Tuấn Anh vẫn bật tay để so thực tế"
+   ],
+   "params": {
+    "kieu": "pullback",
+    "ema": 20,
+    "lookback": 3,
+    "tol": 0.0005,
+    "break": true,
+    "than_max": 1.5,
+    "xa_max": 0.004,
+    "rsi_max": 75,
+    "loc15": true,
+    "doc_h": 3,
+    "doc_min": 0.0,
+    "vol_min": 150000000.0,
+    "atr_min": 0.0015,
+    "atr_max": 0.012,
+    "atr_cv_max": 0.6,
+    "chi_top20": true,
+    "tp": 0.005,
+    "sl": 0.005,
+    "hold_h": 2,
+    "nghi_h": 1,
+    "be": 0.0,
+    "lock": 0.0,
+    "size": [
+     0.2,
+     6
+    ]
+   },
+   "train": {
+    "n": 2581,
+    "wr": 0.431,
+    "exp": -2.429,
+    "tong": -6269.5,
+    "mdd_pct": 612.5,
+    "lenh_ngay": 21.51,
+    "ly_do": {
+     "SL": 1245,
+     "TP": 1055,
+     "TIME": 281
+    }
+   },
+   "test": {
+    "n": 1580,
+    "wr": 0.446,
+    "exp": -2.262,
+    "tong": -3573.6,
+    "mdd_pct": 357.8,
+    "lenh_ngay": 26.33,
+    "ly_do": {
+     "SL": 749,
+     "TP": 674,
+     "TIME": 154,
+     "END": 3
+    }
+   },
+   "hold": {
+    "n": 3810,
+    "wr": 0.449,
+    "exp": -2.344,
+    "tong": -8928.9,
+    "mdd_pct": 868.6,
+    "lenh_ngay": 21.17,
+    "ly_do": {
+     "SL": 1877,
+     "TP": 1633,
+     "TIME": 300
+    }
+   },
+   "nguon": "dk_lab.py V1_pb_top20 / dk_final.json (DKN1–DKN7)",
+   "_ghi_chu": "Tạo 30/11/2026: DKNhanh (DuKích vòng 1, tần suất cao). Chấm khi nến 5m đóng, cả ngày, top20, long+short. Không tính vào max_trades_per_day; nghỉ coin 1h sau SL/LIQ; dừng lỗ ngày riêng nhóm DK."
+  },
+  "L6B": {
+   "enabled": true,
+   "chi_shadow": true,
+   "ly_do_tat": [
+    "KHÔNG ĐẠT (L6Btp): A-TEST kỳ vọng -1.50$/lệnh, B -1.14$/lệnh, MDD B 68% (ví 500$)"
+   ],
+   "_ghi_chu": "05/12/2026 L6B24: LongSập2 xét CẢ NGÀY = l6b24_lab.py R23 đỉnh6h crash6 (chọn theo A-TRAIN). Mốc sập = đỉnh 6 giờ gần nhất, crash ≥6%, SL giá đóng − 3×ATR15m, rủi ro 2% ví/lệnh (≤x6), TP 3%, lock 2.5%, giữ 24h, nghỉ coin 48h sau SL. Backtest KHÔNG ĐẠT → Tuấn Anh vẫn cho chạy giấy (bat_tay.json) trên ví riêng 500$, không dừng lỗ ngày. Số $ ở bảng này là ví 500$. Bản V30 cũ: old/params_20261205_0809_L6B24.json",
+   "params": {
+    "be": 0.0,
+    "c12": true,
+    "crash": 0.06,
+    "hold_h": 87600,
+    "lock": 0.0,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.005,
+    "tp": 0.08,
+    "vol_min": 100000000.0,
+    "rui_ro": 0.02,
+    "atr_k": 3.0,
+    "nghi_h": 48,
+    "ho": "dinh",
+    "N": 6,
+    "gio_bo": [],
+    "hold_h_cu": 24
+   },
+   "train": {
+    "n": 199,
+    "wr": 0.507537688442211,
+    "avg_win": 11.96890704544632,
+    "avg_loss": -9.009205439940162,
+    "exp": 1.637977278773581,
+    "tong": 325.9574784759426,
+    "mdd_pct": 24.299927673511093,
+    "lenh_ngay": 1.6583333333333334,
+    "ly_do": {
+     "SL": 70,
+     "TIME": 72,
+     "TP": 57
+    },
+    "ty_le_TP": 0.2864321608040201
+   },
+   "test": {
+    "n": 109,
+    "wr": 0.3761467889908257,
+    "avg_win": 7.532349255823866,
+    "avg_loss": -6.9475033402412905,
+    "exp": -1.5009532811709099,
+    "tong": -163.60390764762917,
+    "mdd_pct": 37.77868805063631,
+    "lenh_ngay": 1.8166666666666667,
+    "ly_do": {
+     "SL": 59,
+     "TIME": 31,
+     "TP": 19
+    },
+    "ty_le_TP": 0.1743119266055046
+   },
+   "hold": {
+    "n": 275,
+    "wr": 0.3709090909090909,
+    "avg_win": 4.9144862264277185,
+    "avg_loss": -4.701801922357111,
+    "exp": -1.1350332271714656,
+    "tong": -312.13413747215304,
+    "mdd_pct": 68.41605602290839,
+    "lenh_ngay": 1.5277777777777777,
+    "ly_do": {
+     "SL": 148,
+     "TIME": 65,
+     "TP": 62
+    },
+    "ty_le_TP": 0.22545454545454546
+   },
+   "hold_test": {
+    "n": 99,
+    "wr": 0.41414141414141414,
+    "avg_win": 9.443667627095104,
+    "avg_loss": -7.932274580806245,
+    "exp": -0.7361773027864947,
+    "tong": -72.88155297586297,
+    "mdd_pct": 24.41621090851944,
+    "lenh_ngay": 1.65,
+    "ly_do": {
+     "SL": 52,
+     "TIME": 19,
+     "TP": 28
+    },
+    "ty_le_TP": 0.2828282828282828
+   },
+   "nguon": "l6b_tp_lab.py TP8% không lock (10/12/2026)",
+   "v30_cu": {
+    "be": 0.0,
+    "c12": true,
+    "crash": 0.03,
+    "hold_h": 24,
+    "lock": 0.025,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.005,
+    "tp": 0.03,
+    "vol_min": 100000000.0,
+    "rui_ro": 0.02,
+    "atr_k": 3.0,
+    "nghi_h": 48
+   },
+   "r23_tp_cu": {
+    "be": 0.0,
+    "c12": true,
+    "crash": 0.06,
+    "hold_h": 24,
+    "lock": 0.025,
+    "size": [
+     0.2,
+     6
+    ],
+    "sl_buf": 0.005,
+    "tp": 0.03,
+    "vol_min": 100000000.0,
+    "rui_ro": 0.02,
+    "atr_k": 3.0,
+    "nghi_h": 48,
+    "ho": "dinh",
+    "N": 6,
+    "gio_bo": []
+   },
+   "_ghi_chu_tp": "10/12/2026 L6Btp: Tuấn Anh chốt áp bộ TP/lock tốt nhất A-TRAIN trong l6b_tp_lab.py = 'TP8% không lock' (TP 8%, lock không, giữ 24h). Tín hiệu R23 + SL 3×ATR + rủi ro 2% giữ nguyên. A-TRAIN +1.64$/lệnh (R23 +0.64), A-TEST -1.50 (R23 -1.06), B -1.14 (R23 -0.24). KHÔNG ĐẠT tiêu chí TEST/B. Bản cũ: old/params_20261210_1756_L6Btp.json (khoá r23_tp_cu)"
+  }
+ },
+ "_bohold_1412": "14/12/2026 Tuấn Anh: bỏ giới hạn giờ giữ lệnh mọi bot (hold_h=87600 ≈ 10 năm; giá trị cũ ở hold_h_cu)"
+}
