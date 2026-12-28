@@ -1,9 +1,7 @@
 {
  "_ghi_chu": "Tuấn Anh chọn 26/11/2026: giả lập L6 + SEMA (+ SB thêm cùng ngày) dù backtest CHƯA ĐẠT tiêu chí, để xem thực tế. Code chỉ đọc file này. Xoá tên setup để tắt.",
- "setups": [
-  "SB",
-  "DK"
- ],
+ "setups": [],
+ "_tat_2812": "28/12/2026 13:10 Hermes tắt SB+DK (chặn lệnh mới) theo toàn quyền Tuấn Anh 'tối đa hoá lợi nhuận': WF 24 tháng SB −0,112R/lệnh (0/288 đạt), DK −0,129R/lệnh (0/90 đạt) → kỳ vọng âm. Bật lại: đặt setups [\"SB\",\"DK\"].",
  "_tat_dk": "24/12/2026 10:42 Hermes tắt DK (chặn lệnh mới, lệnh đang mở vẫn quản lý) theo toàn quyền Tuấn Anh: walk-forward 24 tháng 0/90 bản đạt, gốc −0,129R/lệnh, PF 0,77. Bản cũ old/bat_tay_20261224_1042_tatDK.json",
  "_ghi_chu_dk": "30/11/2026 Tuấn Anh bật thêm DK (DuKích) + DKN (DKNhanh) giả lập dù backtest không đạt. Xoá 'DK'/'DKN' khỏi danh sách để tắt (không cần restart).",
  "_xoa_0112": "01/12/2026 Tuấn Anh tắt L6 (LongSập) và DKN (DKNhanh). Bản cũ trong old/bat_tay_*_xoaL6DKN.json",
