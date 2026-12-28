@@ -202,7 +202,10 @@ def chay(phut, giay, co_git):
             if co_git:
                 git_commit("FutureV2: lưu định kỳ")
             lan_commit = time.time()
-        time.sleep(max(1.0, giay - (time.time() - t)))
+        con = max(1.0, giay - (time.time() - t))
+        while con > 0 and not DUNG[0]:          # ngủ từng nhịp 1 s → huỷ (SIGINT/SIGTERM) thoát nhanh, kịp commit
+            time.sleep(min(1.0, con))
+            con -= 1.0
     for th in list(T._SB_DONG_LUONG):
         th.join(timeout=20)
     lt.update(vong=n + 1 if last else 0, khoang_tb_s=round(tong / n, 1) if n else None,
@@ -240,7 +243,8 @@ def main():
         ok = gui_telegram("ShortSáng + DK đã lên GitHub – tin thử\n(giả lập, dữ liệu OKX, repo bot-future-v2-cloud)")
         print("đã gửi tin thử" if ok else "⚠ thiếu secret TELEGRAM_* – không gửi")
         return
-    signal.signal(signal.SIGTERM, lambda *_: DUNG.__setitem__(0, True))
+    for sg in (signal.SIGTERM, signal.SIGINT):    # GitHub huỷ lượt: SIGINT rồi SIGTERM → lưu + commit rồi thoát
+        signal.signal(sg, lambda *_: DUNG.__setitem__(0, True))
     chay(a.phut, a.giay, a.git)
 
 
