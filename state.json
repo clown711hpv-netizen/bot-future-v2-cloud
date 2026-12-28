@@ -10,13 +10,13 @@
  "nghi": false,
  "c11_ngay": 1796403600000,
  "da_vao": [],
- "bar_da_xet": 1798427520000,
- "lan_chay": "2026-12-28 10:12:27",
+ "bar_da_xet": 1798427910000,
+ "lan_chay": "2026-12-28 10:18:44",
  "tao_luc": "2026-11-26 09:04:52",
  "von_mo": 858.8544557288254,
- "l6_da_xet": 1798427520000,
- "sema_da_xet": 1798427520000,
- "dk_da_xet": 1798083000000,
+ "l6_da_xet": 1798427880000,
+ "sema_da_xet": 1798427880000,
+ "dk_da_xet": 1798427700000,
  "dkn_da_xet": 1796106600000,
  "dem_ngay_dk": 0,
  "lo_ngay_dk": 0.0,
@@ -147,5 +147,36 @@
   "EDENUSDT": 1797025500000,
   "WOOUSDT": 1797029100000,
   "SHELLUSDT": 1797034500000
- }
+ },
+ "t_vong_cuoi_ms": 1798427927380,
+ "luot_cloud": {
+  "bat_dau": "2026-12-28 10:15:27",
+  "run": "52215398864",
+  "ho_truoc_s": null,
+  "vong": 14,
+  "khoang_tb_s": 15.0,
+  "khoang_max_s": 15.0,
+  "mot_vong_tb_s": 2.94,
+  "mot_vong_max_s": 13.42,
+  "ket_thuc": "2026-12-28 10:18:59",
+  "okx_req_tong": 266,
+  "okx_429": 0,
+  "dung_som": false
+ },
+ "lich_su_luot_cloud": [
+  {
+   "bat_dau": "2026-12-28 10:15:27",
+   "run": "52215398864",
+   "ho_truoc_s": null,
+   "vong": 14,
+   "khoang_tb_s": 15.0,
+   "khoang_max_s": 15.0,
+   "mot_vong_tb_s": 2.94,
+   "mot_vong_max_s": 13.42,
+   "ket_thuc": "2026-12-28 10:18:59",
+   "okx_req_tong": 266,
+   "okx_429": 0,
+   "dung_som": false
+  }
+ ]
 }
