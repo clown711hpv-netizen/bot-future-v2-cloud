@@ -13,3 +13,5 @@
 2026-12-28 10:23:38 CLOUD_KHOI_DONG GitHub Actions run 52216486215 – dữ liệu OKX, setup bật ['DK', 'SB'] | hở với vòng cuối lượt trước 52s | hạn 2026-12-28 16:08:37 VN | top20 DK không có trên OKX (bỏ qua): ['MANTRAUSDT', 'EVAAUSDT', 'LISTAUSDT']
 2026-12-28 10:30:15 Đã chấm 20 coin × ['DK'] (DK nến 15m đóng 10:30: 0 cấu trúc/0 đạt) trong 3.3s | weight fapi 40/2400 | máy lệch server -0.0s
 2026-12-28 10:45:15 Đã chấm 20 coin × ['DK'] (DK nến 15m đóng 10:45: 0 cấu trúc/0 đạt) trong 3.4s | weight fapi 40/2400 | máy lệch server -0.0s
+2026-12-28 11:00:22 Đã chấm 20 coin × ['DK'] (DK nến 15m đóng 11:00: 0 cấu trúc/0 đạt) trong 9.9s | weight fapi 74/2400 | máy lệch server -0.0s
+2026-12-28 11:00:25 Đã chấm 10 coin × ['SB'] lúc 2026-12-28 11:00:11: 0 tín hiệu đạt (setup bật)
