@@ -1,1 +1,4 @@
 2026-12-28 10:12:27 CHUYEN_CLOUD: state chép từ máy KT-PC02 (bot local đã dừng 28/12/2026 10:12 VN). Log cũ: bot-future-v2/old/trader_20261228_1012_cloud.log. Ví chung 858.85, ví DK 438.37, vị thế mở 0. Từ đây chạy trên GitHub Actions, dữ liệu OKX.
+2026-12-28 10:15:08 GHI_BU_SB: đối chiếu trades.csv (DONG SB từ 2026-12-15 09:10:00) với sb_dong_lenh.csv theo id → ghi bù 0 dòng
+2026-12-28 10:15:08 KHOI_DONG paper vốn chung=858.85 ví DK=438.37 ví DKN=417.66 ví L6=353.30 ví L6B=440.29 tổng=2508.47 vị thế=0 (lặp 15.0s) | giờ SERVER OKX, máy lệch -0.0s
+2026-12-28 10:15:09 CLOUD_KHOI_DONG GitHub Actions run 52215398864 – dữ liệu OKX, setup bật ['DK', 'SB'] | hở với vòng cuối lượt trước n/a | hạn 2026-12-28 10:19:07 VN | top20 DK không có trên OKX (bỏ qua): ['MANTRAUSDT', 'EVAAUSDT', 'LISTAUSDT']
