@@ -45,3 +45,6 @@
 2026-12-29 15:09:11 KHOI_DONG paper vốn chung=858.85 ví DK=438.37 ví DKN=417.66 ví L6=353.30 ví L6B=440.29 tổng=2508.47 vị thế=0 (lặp 15.0s) | giờ SERVER OKX, máy lệch -0.0s
 2026-12-29 15:09:12 CLOUD_KHOI_DONG GitHub Actions run 52478865361 – dữ liệu OKX, setup bật [] | hở với vòng cuối lượt trước 31s | hạn 2026-12-29 20:54:11 VN | top20 DK không có trên OKX (bỏ qua): ['MANTRAUSDT', 'EVAAUSDT', 'LISTAUSDT']
 2026-12-29 20:54:03 CLOUD_KET_THUC: 1378 vòng, khoảng TB 15.0s max 15.0s, mot_vong TB 0.7s max 1.64s, request OKX 4301, 429 0, lệnh mở 0
+2026-12-29 20:54:21 GHI_BU_SB: đối chiếu trades.csv (DONG SB từ 2026-12-15 09:10:00) với sb_dong_lenh.csv theo id → ghi bù 0 dòng
+2026-12-29 20:54:21 KHOI_DONG paper vốn chung=858.85 ví DK=438.37 ví DKN=417.66 ví L6=353.30 ví L6B=440.29 tổng=2508.47 vị thế=0 (lặp 15.0s) | giờ SERVER OKX, máy lệch -0.0s
+2026-12-29 20:54:21 CLOUD_KHOI_DONG GitHub Actions run 52535241509 – dữ liệu OKX, setup bật [] | hở với vòng cuối lượt trước 33s | hạn 2026-12-30 02:39:20 VN | top20 DK không có trên OKX (bỏ qua): ['MANTRAUSDT', 'EVAAUSDT', 'LISTAUSDT']
