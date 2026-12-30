@@ -38,6 +38,7 @@
   "von_vi_DK_usd": 500.0,
   "von_vi_DKN_usd": 500.0,
   "vi_rieng_setups": [
+    "SB",
     "L6",
     "L6B"
   ],
@@ -52,5 +53,9 @@
   "_dk_tach": "01/12/2026 Tuấn Anh: lỗ ngày TÁCH RIÊNG từng bot (state.lo_ngay_dk_theo, ngày VN theo giờ server Binance). DK (DuKích) dừng mở lệnh mới khi chính nó lỗ đã chốt ≥10% vốn đầu ngày; DKN (DKNhanh) ≥30%. dk_max_loss_day_pct (5) chỉ còn là mặc định nếu thiếu khoá riêng. Bản cũ: old/limits_20261201_0823_tachlo.json",
   "_boC11": "05/12 tạm bỏ C11; 07/12/2026 Tuấn Anh BẬT LẠI C11 (c11_close_all=true).",
   "c11_dong_lenh": false,
-  "_c11_dong": "07/12/2026 Tuấn Anh: C11 KHÔNG đóng lệnh đang mở, chỉ chặn vào lệnh mới hết ngày (c11_dong_lenh=false; true = đóng hết như cũ)."
+  "_c11_dong": "07/12/2026 Tuấn Anh: C11 KHÔNG đóng lệnh đang mở, chỉ chặn vào lệnh mới hết ngày (c11_dong_lenh=false; true = đóng hết như cũ).",
+  "von_vi_SB_usd": 500.0,
+  "max_loss_day_pct_SB": 5,
+  "bo_vi_chung": true,
+  "_reset_500_bo_vi_chung": "30/12/2026 11:25 Tuấn Anh: reset vốn giả lập 500$ MỖI bot và BỎ VÍ CHUNG. SB (ShortSáng) sang ví riêng 'SB' 500$ (vi_rieng_setups), lỗ ngày riêng max_loss_day_pct_SB = daily_loss_limit_pct (5%, không đổi %). bo_vi_chung=true: setup chưa có ví riêng (SB2, SEMA, S2DINH… đang tắt) bị chặn mở 'không có ví riêng'; muốn bật phải thêm vào vi_rieng_setups + von_vi_<S>_usd. von_ao_usd chỉ còn dùng cho trạng thái mới khi bo_vi_chung=false. C16 (max_trades_per_day), C17 nghỉ sau SL, C11, DUNG.txt, 1 vị thế/coin vẫn chung toàn hệ thống. Bản cũ: old/truoc_reset_20261230_limits.json"
 }

@@ -160,8 +160,9 @@ FUTURE_TREN_GITHUB = False
 
 def ct2_doc():
     """(state, trades) của bot CT2 hoặc None nếu chưa có."""
-    if CT2_TREN_GITHUB:
-        return None
+    if CT2_TREN_GITHUB:     # 30/12/2026: đọc repo bot-ct2-cloud qua raw.githubusercontent.com (lỗi → None)
+        import bang_theo_doi as BT
+        return BT.doc_ct2_raw()
     f = os.path.join(CT2_DIR, "state_ct2.json")
     if not os.path.exists(f):
         return None
@@ -262,100 +263,35 @@ def sb_r_tb(p=None):
 
 
 def bang_trang_thai(state, trades, bot_chay):
-    st = thong_ke(trades)
-    v0 = state.get("von_dau", 100.0)
-    v = state.get("von", v0)
-    vm = state.get("von_mo", v)
-    tt = "DỪNG MỞ (DUNG.txt)" if os.path.exists(F_DUNG) else ("đang chạy" if bot_chay else "KHÔNG CHẠY")
-    vi = state.get("vi")
-    if vi:     # 01/12/2026: ví chung + ví riêng DuKích / DKNhanh
-        vd, vmo = state.get("vi_dau", {}), state.get("vi_mo", {})
-        rows = [("Vốn chung", f"{v:.2f}$"), ("Chung + lệnh mở", f"{vm:.2f}$"), ("Lãi/lỗ chung", f"{v - v0:+.2f}$")]
-        them = sorted(k for k in vi if k not in ("chung", "DK", "DKN"))      # ví riêng thêm (vd L6 = LongSập)
-        for k in [x for x in ["DK", "DKN"] + them if x not in an_bang()]:
-            rows.append((f"Ví {TEN.get(k, k)}", f"{vi.get(k, 0):.2f}$ ({vi.get(k, 0) - vd.get(k, 500.0):+.2f})"))
-            if any(p.get("setup") == k for p in state.get("vi_the", [])) and k in vmo:
-                rows.append((f"{TEN.get(k, k)} + lệnh mở", f"{vmo[k]:.2f}$"))
-        tong = sum(vi.values())
-        tong0 = sum(vd.values()) if vd else tong
-        tong_mo = state.get('von_mo_tong', tong)
-        c2 = ct2_doc()
-        if c2 and "CT2" not in an_bang():
-            st2 = c2[0]
-            cash2 = float(st2.get("cash", CT2_V0))
-            rows.append(("Ví CT2.0", f"{cash2:.2f}$ ({cash2 - CT2_V0:+.2f})"))
-            if st2.get("pos"):
-                try:
-                    import data
-                    m2 = ct2_mo(st2, data.gia_futures())
-                except Exception:
-                    m2 = 0.0
-                rows.append(("CT2.0 + lệnh mở", f"{cash2 + m2:.2f}$"))
-            else:
-                m2 = 0.0
-            if st2.get("killed"):
-                rows.append(("CT2.0", "⛔ KILL SWITCH – dừng"))
-            tong += cash2; tong0 += CT2_V0; tong_mo += cash2 + m2
-        rows += [("Tổng hệ thống", f"{tong:.2f}$ ({tong - tong0:+.2f})"),
-                 ("Tổng + lệnh mở", f"{tong_mo:.2f}$")]
-    else:
-        rows = [("Vốn đã chốt", f"{v:.2f}$"), ("Vốn + lệnh mở", f"{vm:.2f}$"), ("Lãi/lỗ", f"{v - v0:+.2f}$")]
-    rows += [
-            ("Hôm nay", f"{state.get('lo_ngay', 0):+.2f}$ ({state.get('dem_ngay', 0)}/{doc_json(os.path.join(THU_MUC, 'limits.json'), {}).get('max_trades_per_day', '?')})"),
-            ("Hôm nay DuKích", f"{state.get('lo_ngay_dk_theo', {}).get('DK', 0):+.2f}$ ({state.get('dem_ngay_dk_theo', {}).get('DK', 0)} lệnh)"),
-            (f"Hôm nay DKNhanh", f"{state.get('lo_ngay_dk_theo', {}).get('DKN', 0):+.2f}$ ({state.get('dem_ngay_dk_theo', {}).get('DKN', 0)} lệnh)")]
-    rows = [r for r in rows if not (("DuKích" in r[0] and "DK" in an_bang()) or ("DKNhanh" in r[0] and "DKN" in an_bang()))]
-    for k in sorted(k for k in (vi or {}) if k not in ("chung", "DK", "DKN") and k not in an_bang()):
-        dv = state.get("dem_ngay_vi", {})          # 05/12/2026: L6B đếm lệnh riêng (không tính vào x/30 chung)
-        rows.append((f"Hôm nay {TEN.get(k, k)}", f"{state.get('lo_ngay_vi', {}).get(k, 0):+.2f}$"
-                     + (f" ({dv[k]} lệnh)" if k in dv else (" (0 lệnh)" if k == "L6B" else ""))))
-    rows += [
-            ("Lệnh đã đóng", str(st["n"])), ("Tỷ lệ thắng", f"{st['wr']:.0f}%"),
-            ("TB thắng", f"{st['aw']:+.2f}$"), ("TB thua", f"{st['al']:+.2f}$"),
-            ("Kỳ vọng/lệnh", f"{st['exp']:+.3f}$" + (" ⚠" if st["n"] and st["exp"] < 0 else "")),
-            ("Bot", tt)]
-    if state.get("nghi"):
-        rows.append(("Nghỉ", "C17 sau cắt lỗ"))
-    NG = {"LongSập": "LSập", "ShortSáng": "SSáng", "ShortSáng2": "SSáng2", "ShortEMA": "SEMA",
-          "DuKích": "DK", "DKNhanh": "DKN", "LongSập2": "LSập2"}
-    phan = [("tieu", ("Bot", "Chốt", "Mở", "Tổng", "Lệnh", "Thắng", "Thua", "MDD")), ("ke", None)]
-    phan += [("hang", r) for r in bang_bot(state, trades, gop=True)]
-    if "SB" not in an_bang():                  # 15/12/2026 SBb1: dòng riêng R TB/lệnh ShortSáng (giữ bảng gọn)
-        x = sb_r_tb()
-        phan += [("dai", (" ShortSáng R TB/lệnh", (f"{x[0]:+.3f}R ({x[1]} lệnh)" if x else "–") + " "))]
+    """30/12/2026 Tuấn Anh: bảng theo dõi TẤT CẢ bot dùng chung bang_theo_doi.py (cùng file trong repo bot-ct2-cloud):
+    Bot | Chốt | Mở | Tổng | Lệnh | Thắng | Thua | MDD (SB, DK…, CT2 đọc qua raw GitHub), R TB ShortSáng, lệnh mở
+    (lãi tạm theo giá OKX), các ví riêng + tổng; số liệu tính từ mốc state['reset_von'] (lịch sử cũ giữ nguyên).
+    Bản cũ: old/truoc_reset_20261230_report.py"""
+    import bang_theo_doi as BT
+    sb = []
+    try:
+        with open(F_SB_DONG, encoding="utf-8", newline="") as f:
+            sb = list(csv.DictReader(f))
+    except Exception:
+        pass
+    lim = doc_json(os.path.join(THU_MUC, "limits.json"), {})
+    fut = {"state": state, "trades": trades, "bat_tay": doc_json(os.path.join(THU_MUC, "bat_tay.json"), {}),
+           "params": doc_json(os.path.join(THU_MUC, "params.json"), {}), "limits": lim, "sb_dong": sb}
+    ct2 = False if "CT2" in an_bang() else ct2_doc()
     vt = state.get("vi_the", [])
-    c2 = ct2_doc()
-    pos2 = c2[0].get("pos", {}) if (c2 and "CT2" not in an_bang()) else {}
-    if vt or pos2:
+    gia, pm = {}, None
+    if vt or (ct2 and ct2[0].get("pos")):
         try:
-            import data, engine as E
-            lim = doc_json(os.path.join(THU_MUC, "limits.json"), {})
+            import data
             gia = data.gia_futures()
         except Exception:
-            gia, E = {}, None
-        phan += [("ke", None), ("dai", (f" LỆNH ĐANG MỞ ({len(vt) + len(pos2)})", "")),
-                 ("tieu", ("Coin", "Bot", "Vào", "Nay", "Lãi$", "%giá", "Fund", "Mở")), ("ke", None)]
-        for p in vt:
-            g = gia.get(p["sym"])
-            ll = E.pnl_usd(p, g, "MO", lim) if (g and E) else None
-            ch = (g / p["entry"] - 1) * 100 * p["side"] if g else 0.0
-            ten = TEN.get(p["setup"], p["setup"])
-            phut = int((_gio_sv() - p.get("t_open", 0)) / 60000)      # t_open là giờ server (01/12/2026)
-            phan.append(("hang", (p["sym"].replace("USDT", ""),
-                                  NG.get(ten, ten), f"{p['entry']:.5g}", f"{g:.5g}" if g else "?",
-                                  f"{ll:+.2f}" if ll is not None else "?", f"{ch:+.2f}%",
-                                  f"{-p.get('funding', 0):+.2f}", f"{phut // 60}h{phut % 60:02d}")))
-        for s, p in pos2.items():
-            g = gia.get(s)
-            ll = p["side"] * (g - p["entry"]) * p["qty"] if g else None
-            ch = (g / p["entry"] - 1) * 100 * p["side"] if g else 0.0
-            phut = int((time.time() * 1000 - p.get("t_in", 0)) / 60000)
-            phan.append(("hang", (s.replace("USDT", ""), "CT2", f"{p['entry']:.5g}", f"{g:.5g}" if g else "?",
-                                  f"{ll:+.2f}" if ll is not None else "?", f"{ch:+.2f}%",
-                                  f"{p.get('fund', 0):+.2f}", f"{phut // 60}h{phut % 60:02d}")))
-    phan += [("ke", None)] + [("dai", (" " + a, b + " ")) for a, b in rows]
-    out = ["```", box_gop(phan), "```"]
-    return "\n".join(out)
+            gia = {}
+    try:
+        import engine as E
+        pm = lambda p, g: E.pnl_usd(p, g, "MO", lim)
+    except Exception:
+        pm = None
+    return BT.dung_bang(fut, ct2, gia, bot_chay, os.path.exists(F_DUNG), _gio_sv() if vt else None, pm)
 
 
 def main():
@@ -387,7 +323,7 @@ def main():
                        f"{pnl:+.2f}$ · {nhan} {float(r['von_sau']):.2f}$")
     seen["trades"] = len(trades)
     # 12/12/2026: sự kiện bot CT2 (vào / đóng lệnh) → báo + gửi bảng
-    c2 = ct2_doc()
+    c2 = None if CT2_TREN_GITHUB else ct2_doc()   # 30/12/2026: CT2 cloud tự báo tin vào/ra (kèm bảng) – ở đây chỉ hiện trong bảng
     if c2:
         st2, tr2 = c2
         pos_cu = set(seen.get("ct2_pos", []))

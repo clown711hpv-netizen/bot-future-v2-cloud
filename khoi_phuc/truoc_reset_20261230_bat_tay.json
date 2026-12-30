@@ -1,0 +1,20 @@
+{
+ "_ghi_chu": "Tuấn Anh chọn 26/11/2026: giả lập L6 + SEMA (+ SB thêm cùng ngày) dù backtest CHƯA ĐẠT tiêu chí, để xem thực tế. Code chỉ đọc file này. Xoá tên setup để tắt.",
+ "setups": [],
+ "_tat_2812": "28/12/2026 13:10 Hermes tắt SB+DK (chặn lệnh mới) theo toàn quyền Tuấn Anh 'tối đa hoá lợi nhuận': WF 24 tháng SB −0,112R/lệnh (0/288 đạt), DK −0,129R/lệnh (0/90 đạt) → kỳ vọng âm. Bật lại: đặt setups [\"SB\",\"DK\"].",
+ "_tat_dk": "24/12/2026 10:42 Hermes tắt DK (chặn lệnh mới, lệnh đang mở vẫn quản lý) theo toàn quyền Tuấn Anh: walk-forward 24 tháng 0/90 bản đạt, gốc −0,129R/lệnh, PF 0,77. Bản cũ old/bat_tay_20261224_1042_tatDK.json",
+ "_ghi_chu_dk": "30/11/2026 Tuấn Anh bật thêm DK (DuKích) + DKN (DKNhanh) giả lập dù backtest không đạt. Xoá 'DK'/'DKN' khỏi danh sách để tắt (không cần restart).",
+ "_xoa_0112": "01/12/2026 Tuấn Anh tắt L6 (LongSập) và DKN (DKNhanh). Bản cũ trong old/bat_tay_*_xoaL6DKN.json",
+ "an_bang": [
+  "DKN",
+  "L6",
+  "L6B",
+  "SB2",
+  "SEMA"
+ ],
+ "_an_bang": "01/12/2026 Tuấn Anh: bỏ LongSập, DKNhanh khỏi bảng Telegram. Xoá tên khỏi an_bang để hiện lại.",
+ "_ghi_chu_l6b": "05/12/2026 Tuấn Anh bật L6B (LongSập2) chạy giấy CẢ NGÀY trên ví riêng 500$, không dừng lỗ ngày, dù backtest KHÔNG ĐẠT. Xoá 'L6B' khỏi setups để tắt (không cần restart). Bản cũ: old/bat_tay_20261205_0809_L6B24.json",
+ "_xoa_1212": "12/12/2026 Tuấn Anh tắt SB2 (ShortSáng2), SEMA (ShortEMA), L6B (LongSập2) và ẩn khỏi bảng. Bản cũ: old/bat_tay_*_xoa3.json",
+ "_tat_sb": "24/12/2026 Hermes tắt SB (ShortSáng) chặn lệnh mới theo toàn quyền Tuấn Anh: walk-forward 24 tháng 0/288 bản đạt, bản gốc −0,112R/lệnh. Bản cũ old/bat_tay_20261224_1004_tatSB.json",
+ "_bat_lai_cloud": "28/12/2026 Tuấn Anh bật lại SB+DK trên GitHub dù WF lỗ (SB 0/288 bản đạt, −0,112R/lệnh; DK 0/90, −0,129R/lệnh). Chạy trên GitHub Actions, dữ liệu OKX. Bản local: bot-future-v2/old/bat_tay_20261228_1012_cloud.json"
+}

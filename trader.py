@@ -339,7 +339,7 @@ def save(state):
 
 
 def trang_thai_moi(limits):
-    v = limits["von_ao_usd"]
+    v = 0.0 if limits.get("bo_vi_chung") else limits["von_ao_usd"]   # 30/12/2026: bỏ ví chung → ví chung 0$
     return {"von": v, "von_dau": v, "vi_the": [], "dem_id": 0, "ngay": None, "dem_ngay": 0,
             "lo_ngay": 0.0, "von_dau_ngay": v, "nghi": False, "c11_ngay": None, "da_vao": [],
             "bar_da_xet": 0, "lan_chay": None, "tao_luc": gio_vn_str(),
@@ -519,6 +519,8 @@ def kiem_mo_lenh(state, sym, setup, limits, now_ms):
     if state["dem_ngay"] >= limits["max_trades_per_day"] and setup not in KHONG_DEM_NGAY:
         return "C16 đủ lệnh/ngày"
     vi = vi_cua(setup)
+    if vi == "chung" and limits.get("bo_vi_chung"):   # 30/12/2026 Tuấn Anh: bỏ ví chung – setup phải có ví riêng
+        return "không có ví riêng (đã bỏ ví chung 30/12/2026 – thêm vào limits.vi_rieng_setups + von_vi_<S>_usd)"
     if vi in VI_THEM:                          # ví thêm (vd L6): lỗ ngày theo vốn đầu ngày CỦA VÍ
         nguong = limits.get(f"max_loss_day_pct_{vi}", limits["daily_loss_limit_pct"])
         if state.get("lo_ngay_vi", {}).get(vi, 0.0) <= -nguong / 100.0 * von_dau_ngay_vi(state, vi):
@@ -1310,7 +1312,11 @@ def self_test():
         with open(os.path.join(goc, P[ten]), encoding="utf-8") as a, open(os.path.join(tmp, P[ten]), "w", encoding="utf-8") as b:
             b.write(a.read())
     THU_MUC = tmp
-    limits = doc_json("limits")
+    limits_that = doc_json("limits")
+    # 30/12/2026 bỏ ví chung: mục 1–17 kiểm cơ chế CŨ (ví chung vẫn còn trong code làm dự phòng) với danh sách ví
+    # thêm cũ (bỏ SB) và bo_vi_chung=False; mục 18 (self_test_vi_sb) kiểm limits THẬT (SB ví riêng, không ví chung).
+    limits = dict(limits_that, vi_rieng_setups=[x for x in limits_that.get("vi_rieng_setups", []) if x != "SB"],
+                  bo_vi_chung=False)
     VI_THEM.clear()                             # như main(): ví thêm theo limits.vi_rieng_setups (vd L6)
     VI_THEM.update(vi_them_limits(limits))
     # 15/12/2026: mục 1–16 kiểm logic khớp CŨ (vẫn dùng cho mọi setup khác SB; nhiều mục chỉ mượn tên 'SB')
@@ -1815,12 +1821,80 @@ def self_test():
     self_test_sb_mae(kiem, limits, t0)
     self_test_sb_r(kiem, limits, t0)
     self_test_sb_b1(kiem, limits, t0, goc)
+    self_test_vi_sb(kiem, limits_that, t0)       # 18) 30/12/2026 bỏ ví chung: SB ví riêng
     TICKS_DONG_SB, SB_DONG_NEN = ticks_goc, nen_goc
     THU_MUC = goc
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
     print("KẾT QUẢ TỰ KIỂM:", "ĐẠT HẾT" if ok_all else "CÓ MỤC TRƯỢT", "(chạy trong thư mục tạm, không đụng state thật)")
     return ok_all
+
+
+def self_test_vi_sb(kiem, limits_that, t0):
+    """30/12/2026 Tuấn Anh: BỎ VÍ CHUNG – mỗi bot 1 ví riêng 500$ (SB thêm ví 'SB'). Chạy với limits.json THẬT
+    (vi_rieng_setups có SB, bo_vi_chung true). Các mục 1–17 phía trên vẫn kiểm cơ chế ví chung cũ bằng
+    dict(limits, vi_rieng_setups=[...không SB], bo_vi_chung=False) vì code đường ví chung vẫn còn (dự phòng)."""
+    global THU_MUC
+    goc_tm = THU_MUC
+    tmp = tempfile.mkdtemp(prefix="selftest_visb_")
+    THU_MUC = tmp
+    vi_goc = set(VI_THEM)
+    lim = limits_that
+    try:
+        st = trang_thai_moi(lim)
+        dat_vi_them(st)
+        sang_ngay(st, t0)
+        v_sb = float(lim.get("von_vi_SB_usd", 500))
+        kiem("SB" in lim.get("vi_rieng_setups", []) and lim.get("bo_vi_chung") is True and v_sb == 500.0
+             and vi_cua("SB") == "SB" and st["vi"]["SB"] == 500.0 and st["vi"]["chung"] == 0.0 and st["von"] == 0.0
+             and all(st["vi"][k] == 500.0 for k in ("DK", "DKN", "L6", "L6B")),
+             f"BỎ VÍ CHUNG: trạng thái mới theo limits thật → ví {st['vi']} (SB/DK/DKN/L6/L6B 500$, chung 0)")
+        p = {"tp": 0.06, "sl_buf": 0.025, "be": 0.03, "be_sl": -0.005, "lock": 0.0, "hold_h": 87600, "size": (0.2, 6),
+             "bo_r5": True, "rui_ro_vi": 0.01, "sl_max_pct": 0.06, "max_mo": 2}
+        xs = E.sb_truot_stop(lim)
+        a = mo_lenh(st, "VS1USDT", "SB", -1, 100.0, 103.0, p, lim, False, t0, "test")
+        lo_sl = E.pnl_usd(a, a["sl"] * (1 + xs), "SL", lim) if a else 0
+        kiem(a is not None and a["von_luc_vao"] == 500.0 and abs(a["rui_ro_ngan_sach"] - 0.01 * 500) < 1e-9
+             and abs(lo_sl + 5.0) < 1e-6,
+             f"BỎ VÍ CHUNG: SB cỡ lệnh theo VÍ SB 500$ (rủi ro 1% = 5$, dính SL lỗ {lo_sl:.4f}$), ký quỹ {a['margin'] if a else 0:.2f}$")
+        pdk = {"tp": 0.02, "sl": 0.015, "hold_h": 24, "nghi_h": 4, "be": 0.0, "lock": 0.0, "size": (0.2, 6)}
+        b = mo_lenh(st, "VD1USDT", "DK", 1, 100.0, R.sl_dk(1, 100.0, pdk, lim, True), pdk, lim, True, t0, "test")
+        kiem(b is not None and abs(b["margin"] - 0.2 * 500) < 1e-6,
+             f"BỎ VÍ CHUNG: DK ký quỹ 20% ví DK = {b['margin'] if b else 0:.0f}$ (ví SB đang có lệnh không ảnh hưởng)")
+        trc = dict(st["vi"])
+        pnl_a = dong_vi_the(st, a, a["sl"] * (1 + xs), "SL", lim, t0 + 5 * M1)
+        kiem(pnl_a < 0 and abs(st["vi"]["SB"] - (trc["SB"] + pnl_a)) < 1e-9 and st["vi"]["DK"] == trc["DK"]
+             and st["vi"]["chung"] == 0.0 and abs(st["lo_ngay_vi"].get("SB", 0) - pnl_a) < 1e-9 and st["lo_ngay"] == 0.0,
+             f"BỎ VÍ CHUNG: SB SL {pnl_a:+.2f}$ trừ ví SB ({st['vi']['SB']:.2f}) + lo_ngay_vi[SB]; ví DK/chung, lỗ ngày chung không đổi")
+        with open(duong("trades"), encoding="utf-8", newline="") as f:
+            dong = list(csv.DictReader(f))
+        d_sb = [r for r in dong if r["setup"] == "SB" and r["su_kien"] == "DONG"]
+        kiem(d_sb and d_sb[-1]["vi"] == "SB" and abs(float(d_sb[-1]["von_sau"]) - st["vi"]["SB"]) < 1e-3,
+             f"BỎ VÍ CHUNG: trades.csv dòng ĐÓNG SB ghi vi=SB, von_sau={d_sb[-1]['von_sau'] if d_sb else '?'} = vốn ví SB")
+        trc = dict(st["vi"])
+        pnl_b = dong_vi_the(st, b, b["tp"], "TP", lim, t0 + 6 * M1)
+        kiem(pnl_b > 0 and abs(st["vi"]["DK"] - (trc["DK"] + pnl_b)) < 1e-9 and st["vi"]["SB"] == trc["SB"],
+             f"BỎ VÍ CHUNG: DK TP {pnl_b:+.2f}$ cộng ví DK, ví SB không đổi ({st['vi']['SB']:.2f})")
+        st["nghi"] = False                       # (C17 vẫn chung nhóm cũ – bỏ để kiểm riêng ngưỡng lỗ ngày ví SB)
+        ng = lim.get("max_loss_day_pct_SB", lim["daily_loss_limit_pct"])
+        st["lo_ngay_vi"]["SB"] = -(ng / 100.0) * von_dau_ngay_vi(st, "SB") * 0.99
+        k1 = kiem_mo_lenh(st, "VS2USDT", "SB", lim, t0 + 7 * M1)
+        st["lo_ngay_vi"]["SB"] = -(ng / 100.0) * von_dau_ngay_vi(st, "SB") - 0.01
+        k2 = kiem_mo_lenh(st, "VS2USDT", "SB", lim, t0 + 7 * M1)
+        k3 = kiem_mo_lenh(st, "VD2USDT", "DK", lim, t0 + 7 * M1)
+        kiem(k1 == "" and k2.startswith("lỗ ngày riêng ví SB") and k3 == "",
+             f"BỎ VÍ CHUNG: lỗ ngày ví SB {ng}% vốn đầu ngày ví SB ({von_dau_ngay_vi(st, 'SB'):.0f}$): 99% → mở, vượt → '{k2}'; DK vẫn mở")
+        k4 = kiem_mo_lenh(st, "VE1USDT", "SEMA", lim, t0 + 7 * M1)
+        kiem(k4.startswith("không có ví riêng"), f"BỎ VÍ CHUNG: setup chưa có ví riêng (SEMA) → chặn: '{k4}'")
+        sang_ngay(st, t0 + D)
+        kiem(st["vi_dau_ngay"]["SB"] == st["vi"]["SB"] and st["lo_ngay_vi"] == {} and st["vi"]["chung"] == 0.0,
+             "BỎ VÍ CHUNG: sang ngày → vốn đầu ngày ví SB = vốn ví SB, lỗ ngày ví SB về 0, ví chung vẫn 0")
+    finally:
+        VI_THEM.clear()
+        VI_THEM.update(vi_goc)
+        THU_MUC = goc_tm
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def self_test_sb_khop(kiem, limits, t0):
@@ -2596,7 +2670,7 @@ def khoi_dong(once=False, giay=60):
     except Exception as e:
         log(f"LOI ghi bù sb_dong_lenh: {e!r} {traceback.format_exc().splitlines()[-1]}")
     vi = state.get("vi", {})
-    log(f"KHOI_DONG paper vốn chung={state['von']:.2f} ví DK={vi.get('DK', 0):.2f} ví DKN={vi.get('DKN', 0):.2f} "
+    log(f"KHOI_DONG paper vốn chung={'BỎ(0)' if state.get('bo_vi_chung') else format(state['von'], '.2f')} ví DK={vi.get('DK', 0):.2f} ví DKN={vi.get('DKN', 0):.2f} "
         + "".join(f"ví {s}={vi[s]:.2f} " for s in sorted(VI_THEM))
         + f"tổng={sum(vi.values()) if vi else state['von']:.2f} vị thế={len(state['vi_the'])} "
         f"({'1 vòng' if once else f'lặp {giay}s'}) | giờ SERVER {getattr(data, 'NGUON', 'Binance')}, máy lệch {data.lech_ms() / 1000:+.1f}s"
